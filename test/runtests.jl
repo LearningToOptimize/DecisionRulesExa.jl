@@ -312,7 +312,8 @@ end
     set_x0!(prob, x0)
     set_uncertainty!(prob, w)
 
-    res = MadNLP.madnlp(prob.model; tol = 1e-6, max_iter = 500, print_level = MadNLP.ERROR)
+    # The oracle evaluates a Float32 policy, so use a matching solver tolerance.
+    res = MadNLP.madnlp(prob.model; tol = 1e-5, max_iter = 500, print_level = MadNLP.ERROR)
     @test DecisionRulesExa.solve_succeeded(res)
 
     λ = target_multipliers(prob, res)
